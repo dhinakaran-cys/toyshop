@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toy shop</title><link rel="stylesheet" href="style.css"></head>
+<body class="admin"><header><b class="logo"></b><span>Staff dashboard</span><div class="tools"><a href="index.html">View shop</a><button id="logout" hidden>Log out</button></div></header>
+<main><form id="login" class="panel"><h2>Staff login</h2><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button class="dark">Log in</button></form>
+<div id="dash" hidden><nav id="side"><button data-tab="home" class="on">Overview</button><button data-tab="add">Add product</button><button data-tab="shelf">Stock and billing</button><button data-tab="sales">Orders</button></nav>
+<div><section data-page="home"><h2>Overview</h2><div class="stats" id="stats"></div></section>
+<section data-page="add" hidden><h2>Add or edit product</h2><form id="item" class="panel"><input type="hidden" name="id"><input name="name" placeholder="Toy name" required><input name="category" placeholder="Category"><input name="price" type="number" step="0.01" min="0.01" placeholder="Price (₹)" required><input name="stock" type="number" min="0" placeholder="Stock" required><input name="low_at" type="number" min="0" placeholder="Low stock warning (default 5)"><input name="photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Photo"><button class="dark">Save product</button><button type="reset">Clear</button></form></section>
+<section data-page="shelf" hidden><h2>Stock and counter billing</h2><p>Red rows are low on stock. Enter quantities sold, then create the bill.</p><div class="scroll"><table id="stock"></table></div><div class="filters"><input id="buyer" placeholder="Customer name (optional)"><select id="paid" aria-label="Paid by"><option>Cash</option><option>UPI</option></select><button class="dark" id="bill">Create bill</button></div></section>
+<section data-page="sales" hidden><h2>Orders</h2><div class="scroll"><table id="orders"></table></div></section></div></div></main>
+<div id="print" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="common.js"></script>
+<script src="admin.js"></script>
+<script>
+function tab(name) {
+  document.querySelectorAll("[data-page]").forEach(p => p.hidden = p.dataset.page !== name);
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
+}
+$("#side").addEventListener("click", e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); });
+$("#stock").addEventListener("click", e => { if (e.target.dataset.edit) tab("add"); }, true);
+</script></body></html>
